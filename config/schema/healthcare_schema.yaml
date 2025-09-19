@@ -1,0 +1,150 @@
+# Healthcare Data Schema for Text-to-SQL System
+# Supports BSA, CareTracker, Gains & Losses, and SuperDoc App tables
+
+tables:
+  bsa_metrics:
+    description: "BSA (Business Services Agreement) metrics for healthcare practices"
+    container: "BSA"
+    fields:
+      TIN: "string - Practice Tax Identification Number"
+      Metric: "string - Metric name (e.g., '% PDV', '30-DAY READMISSIONS')"
+      Year: "string - Year (e.g., '2024')"
+      Category: "string - Category (e.g., 'POPULATION HEALTH')"
+      Practice: "string - Practice name"
+      ACO: "string - ACO name (e.g., 'ADACO', 'CCPACO', 'NJPACO')"
+      QTR1: "string - Quarter 1 value"
+      QTR2: "string - Quarter 2 value"
+      QTR3: "string - Quarter 3 value"
+      QTR4: "string - Quarter 4 value"
+      AVG: "string - Average value"
+      WgtAvg: "string - Weighted average"
+      YTD: "string - Year to date value"
+      UniqueKey: "string - Unique identifier"
+      id: "string - Document ID"
+    cosmos_sql_notes: |
+      IMPORTANT: This is Azure Cosmos DB, not SQL Server!
+      - Use 'c' as the alias (SELECT * FROM c WHERE...)
+      - Use TOP instead of LIMIT (SELECT TOP 50 * FROM c)
+      - Use VALUE for aggregations (SELECT VALUE COUNT(1) FROM c)
+      - Use DISTINCT without VALUE (SELECT DISTINCT c.ACO FROM c)
+      - All values are strings, no TO_NUMBER() function
+      - Use string comparison (c.Year = "2024", not c.Year = 2024)
+      - For sorting numbers, convert strings: ORDER BY c.AVG DESC
+      - For aggregations, use: SELECT VALUE SUM(c.AVG) FROM c WHERE...
+      - For DISTINCT values: SELECT DISTINCT c.ACO FROM c
+      - For COUNT DISTINCT: SELECT VALUE COUNT(1) FROM (SELECT DISTINCT c.ACO FROM c)
+      - For ORDER BY with aggregations, use: ORDER BY SUM(c.AVG) DESC (not alias)
+      - For GROUP BY with ORDER BY, use: ORDER BY SUM(c.AVG) DESC
+
+  caretracker:
+    description: "CareTracker patient care management data"
+    container: "CareTracker"
+    fields:
+      patient_id: "string - Unique patient identifier"
+      practice_id: "string - Practice TIN"
+      practice_name: "string - Practice name"
+      patient_name: "string - Patient name (PHI - restricted access)"
+      date_of_birth: "string - Patient DOB (PHI - restricted access)"
+      last_visit: "string - Last visit date"
+      next_appointment: "string - Next scheduled appointment"
+      care_plan: "string - Care plan details"
+      risk_score: "number - Patient risk score (0-100)"
+      chronic_conditions: "array - List of chronic conditions"
+      medications: "array - Current medications"
+      care_team: "array - Assigned care team members"
+      status: "string - Patient status (Active, Inactive, Discharged)"
+      created_date: "string - Record creation date"
+      updated_date: "string - Last update date"
+
+  gains_losses:
+    description: "Gains & Losses financial performance data"
+    container: "GainsLosses"
+    fields:
+      practice_id: "string - Practice TIN"
+      practice_name: "string - Practice name"
+      period: "string - Reporting period (e.g., '2024Q3')"
+      revenue: "number - Total revenue"
+      costs: "number - Total costs"
+      net_gain_loss: "number - Net gain or loss"
+      patient_count: "number - Number of patients"
+      revenue_per_patient: "number - Revenue per patient"
+      cost_per_patient: "number - Cost per patient"
+      margin_percentage: "number - Profit margin percentage"
+      category: "string - Category (Revenue, Costs, Gains, Losses)"
+      subcategory: "string - Subcategory details"
+      notes: "string - Additional notes"
+      created_date: "string - Record creation date"
+
+  superdoc_app:
+    description: "SuperDoc App usage and performance data"
+    container: "SuperDocApp"
+    fields:
+      user_id: "string - User identifier"
+      practice_id: "string - Practice TIN"
+      practice_name: "string - Practice name"
+      user_name: "string - User name"
+      role: "string - User role (Doctor, Nurse, Admin, etc.)"
+      feature_used: "string - Feature name used"
+      usage_count: "number - Number of times used"
+      session_duration: "number - Session duration in minutes"
+      success_rate: "number - Success rate (0-1)"
+      error_count: "number - Number of errors encountered"
+      last_used: "string - Last usage date"
+      total_sessions: "number - Total sessions"
+      avg_session_time: "number - Average session time"
+      satisfaction_score: "number - User satisfaction score (1-5)"
+      feedback: "string - User feedback"
+      created_date: "string - Record creation date"
+
+# Security roles (placeholder for future implementation)
+roles:
+  executive:
+    description: "Executive level access to all data"
+    tables: ["bsa_metrics", "caretracker", "gains_losses", "superdoc_app"]
+    restrictions: "Full access to all data"
+  
+  consultant:
+    description: "Consultant access to aggregated data"
+    tables: ["bsa_metrics", "gains_losses", "superdoc_app"]
+    restrictions: "No PHI access, aggregated data only"
+  
+  market_manager:
+    description: "Market manager access to practice performance"
+    tables: ["bsa_metrics", "gains_losses"]
+    restrictions: "Practice-level data only, no patient details"
+  
+  practice_owner:
+    description: "Practice owner access to own practice data"
+    tables: ["bsa_metrics", "caretracker", "gains_losses", "superdoc_app"]
+    restrictions: "Own practice data only, limited PHI access"
+  
+  practice_admin:
+    description: "Practice admin access to practice operations"
+    tables: ["caretracker", "superdoc_app"]
+    restrictions: "Practice operations only, full PHI access for own practice"
+
+# Query patterns and examples
+query_examples:
+  bsa_metrics:
+    - "Show all ADACO practices for 2024"
+    - "What are the QTR3 values for POPULATION HEALTH metrics?"
+    - "Show practices with highest AVG values"
+    - "Count metrics by Category for 2024"
+  
+  caretracker:
+    - "Show all active patients for practice 200183986"
+    - "Find patients with high risk scores"
+    - "Show care plans for chronic condition patients"
+    - "List patients with upcoming appointments"
+  
+  gains_losses:
+    - "Show revenue trends for 2024"
+    - "Find practices with highest profit margins"
+    - "Compare costs across different practices"
+    - "Show quarterly performance summary"
+  
+  superdoc_app:
+    - "Show most used features by practice"
+    - "Find users with highest satisfaction scores"
+    - "Show usage patterns by role"
+    - "Identify features with low success rates"

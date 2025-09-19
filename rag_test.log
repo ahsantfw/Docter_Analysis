@@ -1,0 +1,58 @@
+2025-09-19 20:38:09,358 - __main__ - INFO - 🚀 Starting RAG System Tests
+2025-09-19 20:38:09,358 - __main__ - INFO - ============================================================
+2025-09-19 20:38:09,358 - __main__ - INFO - 
+==================== Environment Variables ====================
+2025-09-19 20:38:09,358 - __main__ - INFO - 🔧 Testing Environment Variables
+2025-09-19 20:38:09,358 - __main__ - INFO - ==================================================
+2025-09-19 20:38:09,358 - __main__ - INFO - GOOGLE_CLOUD_PROJECT_ID: aco-app-470102
+2025-09-19 20:38:09,358 - __main__ - INFO - LOCATION: global
+2025-09-19 20:38:09,358 - __main__ - INFO - DATA_STORE_ID: am-rep_1757432669648
+2025-09-19 20:38:09,358 - __main__ - INFO - SEARCH_ENGINE_ID: googlechatbot_1757432640487
+2025-09-19 20:38:09,358 - __main__ - INFO - COSMOS_DB_CONNECTION_STRING: Not set
+2025-09-19 20:38:09,358 - __main__ - INFO - COSMOS_DB_DATABASE_NAME: None
+2025-09-19 20:38:09,358 - __main__ - INFO - 
+==================== RAG Configuration ====================
+2025-09-19 20:38:09,358 - __main__ - INFO - 
+📋 Testing RAG Configuration Loading
+2025-09-19 20:38:09,358 - __main__ - INFO - ==================================================
+2025-09-19 20:38:09,435 - __main__ - ERROR - Failed to load RAG configuration: Either COSMOS_DB_CONNECTION_STRING or COSMOS_DB_PRIMARY_KEY must be provided
+2025-09-19 20:38:09,436 - __main__ - INFO - 
+==================== Vector Store Initialization ====================
+2025-09-19 20:38:09,436 - __main__ - INFO - 
+🔍 Testing Vector Store Initialization
+2025-09-19 20:38:09,436 - __main__ - INFO - ==================================================
+2025-09-19 20:38:15,554 - rag.vector_store - WARNING - Sentence transformers not installed. Run: pip install sentence-transformers
+2025-09-19 20:38:16,660 - __main__ - INFO - Creating Google Cloud vector store...
+2025-09-19 20:38:16,660 - rag.vector_store - INFO - Initialized Google Cloud AI Platform for project aco-app-470102
+2025-09-19 20:38:16,660 - rag.vector_store - WARNING - No embedding model available
+2025-09-19 20:38:16,660 - __main__ - INFO - Vector store created successfully: GoogleCloudVectorStore
+2025-09-19 20:38:16,660 - __main__ - INFO - Project ID: aco-app-470102
+2025-09-19 20:38:16,660 - __main__ - INFO - Location: global
+2025-09-19 20:38:16,660 - __main__ - INFO - Data Store ID: am-rep_1757432669648
+2025-09-19 20:38:16,660 - __main__ - INFO - Search Engine ID: googlechatbot_1757432640487
+2025-09-19 20:38:16,660 - __main__ - INFO - 
+==================== Context Builder ====================
+2025-09-19 20:38:16,660 - __main__ - INFO - 
+🏗️ Testing Context Builder
+2025-09-19 20:38:16,660 - __main__ - INFO - ==================================================
+2025-09-19 20:38:16,749 - __main__ - INFO - Building context knowledge base...
+2025-09-19 20:38:16,749 - __main__ - ERROR - Failed to initialize context builder: build_context_knowledge_base() missing 1 required positional argument: 'schema_path'
+2025-09-19 20:38:16,749 - __main__ - ERROR - Error type: TypeError
+2025-09-19 20:38:16,749 - __main__ - INFO - 
+==================== Enhanced Agent ====================
+2025-09-19 20:38:16,749 - __main__ - INFO - 
+🤖 Testing Enhanced Agent with RAG
+2025-09-19 20:38:16,749 - __main__ - INFO - ==================================================
+2025-09-19 20:38:17,015 - __main__ - ERROR - Failed to test enhanced agent: No module named 'Levenshtein'
+2025-09-19 20:38:17,015 - __main__ - ERROR - Error type: ModuleNotFoundError
+2025-09-19 20:38:17,015 - __main__ - INFO - 
+📊 Test Results Summary
+2025-09-19 20:38:17,015 - __main__ - INFO - ============================================================
+2025-09-19 20:38:17,016 - __main__ - INFO - Environment Variables: ✅ PASS
+2025-09-19 20:38:17,016 - __main__ - INFO - RAG Configuration: ❌ FAIL
+2025-09-19 20:38:17,016 - __main__ - INFO - Vector Store Initialization: ✅ PASS
+2025-09-19 20:38:17,016 - __main__ - INFO - Context Builder: ❌ FAIL
+2025-09-19 20:38:17,016 - __main__ - INFO - Enhanced Agent: ❌ FAIL
+2025-09-19 20:38:17,016 - __main__ - INFO - 
+Overall: 2/5 tests passed
+2025-09-19 20:38:17,016 - __main__ - ERROR - ❌ 3 tests failed!

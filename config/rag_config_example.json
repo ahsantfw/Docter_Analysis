@@ -1,0 +1,159 @@
+{
+  "database": {
+    "cosmos_connection_string": "AccountEndpoint=https://your-account.documents.azure.com:443/;AccountKey=your-key;",
+    "cosmos_database_name": "AM-Feeds",
+    "cosmos_account_name": "your-account",
+    "cosmos_primary_key": "your-primary-key",
+    "cosmos_endpoint": "https://your-account.documents.azure.com:443/",
+    "container_mappings": {
+      "bsa_metrics": "BSA",
+      "caretracker": "CareTracker",
+      "gains_losses": "GainsLosses",
+      "superdoc_app": "SuperDocApp"
+    },
+    "max_items_per_query": 50,
+    "query_timeout_seconds": 30,
+    "enable_cross_partition_query": true
+  },
+  "llm": {
+    "azure_endpoint": "https://your-resource.openai.azure.com/",
+    "azure_api_key": "your-azure-openai-key",
+    "azure_api_version": "2024-02-15-preview",
+    "llm_model": "gpt-4o-mini",
+    "openai_api_key": "",
+    "openai_model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "max_tokens": 500,
+    "top_p": 1.0,
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0
+  },
+  "vector_store": {
+    "store_type": "google_cloud",
+    "google_cloud_project_id": "aco-app-470102",
+    "google_cloud_location": "global",
+    "google_cloud_index_name": "healthcare-context-index",
+    "google_credentials_path": "",
+    "data_store_id": "am-rep_1757432669648",
+    "search_engine_id": "googlechatbot_1757432640487",
+    "purpose": "RAG context enhancement only - data remains in Cosmos DB",
+    "pinecone_api_key": "",
+    "pinecone_environment": "",
+    "pinecone_index_name": "healthcare-context",
+    "qdrant_url": "http://localhost:6333",
+    "qdrant_api_key": "",
+    "qdrant_collection_name": "healthcare_context",
+    "embedding_dimension": 1536,
+    "similarity_threshold": 0.3,
+    "max_search_results": 10
+  },
+  "embedding": {
+    "model_type": "azure_openai",
+    "model_name": "text-embedding-3-large",
+    "batch_size": 100,
+    "azure_embedding_endpoint": "https://your-resource.openai.azure.com/",
+    "azure_embedding_api_key": "your-azure-openai-key",
+    "azure_embedding_api_version": "2024-02-15-preview",
+    "sentence_transformer_model": "all-MiniLM-L6-v2",
+    "openai_embedding_model": "text-embedding-3-large"
+  },
+  "context": {
+    "schema_path": "schema/healthcare_schema.yaml",
+    "export_path": "context_data",
+    "max_documents_per_table": 100,
+    "max_values_per_column": 50,
+    "schema_context_top_k": 5,
+    "data_context_top_k": 3,
+    "similar_values_top_k": 10,
+    "suggested_columns_top_k": 5,
+    "min_similarity_threshold": 0.3,
+    "min_confidence_threshold": 0.2,
+    "high_confidence_threshold": 0.7,
+    "enable_context_cache": true,
+    "context_cache_ttl_seconds": 3600,
+    "max_cache_size": 1000
+  },
+  "value_lookup": {
+    "fuzzy_threshold": 0.6,
+    "max_fuzzy_results": 10,
+    "enable_regex_patterns": true,
+    "enable_phonetic_matching": true,
+    "max_column_suggestions": 10,
+    "min_relevance_score": 0.1,
+    "enable_value_cache": true,
+    "value_cache_ttl_seconds": 1800,
+    "max_value_cache_size": 500
+  },
+  "security": {
+    "dangerous_sql_patterns": [
+      "\\b(DROP|DELETE|INSERT|UPDATE|CREATE|ALTER|TRUNCATE)\\b",
+      "\\b(EXEC|EXECUTE|SP_|XP_)\\b",
+      "\\b(UNION|UNION ALL)\\b",
+      "\\b(INTO|OUTFILE|DUMPFILE)\\b",
+      "--.*$",
+      "/\\*.*?\\*/",
+      "\\b(WAITFOR|DELAY)\\b",
+      "\\b(SHUTDOWN|RESTORE|BACKUP)\\b"
+    ],
+    "required_sql_patterns": [
+      "\\bSELECT\\b",
+      "\\bFROM\\s+c\\b"
+    ],
+    "valid_tables": [
+      "bsa_metrics",
+      "caretracker",
+      "gains_losses",
+      "superdoc_app",
+      "BSA",
+      "CareTracker",
+      "GainsLosses",
+      "SuperDocApp"
+    ],
+    "max_query_length": 10000,
+    "max_question_length": 1000,
+    "enable_rate_limiting": true,
+    "max_queries_per_minute": 60,
+    "max_queries_per_hour": 1000
+  },
+  "performance": {
+    "enable_query_cache": true,
+    "enable_context_cache": true,
+    "enable_value_cache": true,
+    "query_cache_ttl_seconds": 3600,
+    "context_cache_ttl_seconds": 1800,
+    "value_cache_ttl_seconds": 900,
+    "max_query_cache_size": 1000,
+    "max_context_cache_size": 500,
+    "max_value_cache_size": 200,
+    "query_timeout_seconds": 30,
+    "context_retrieval_timeout_seconds": 10,
+    "value_lookup_timeout_seconds": 5,
+    "enable_batch_processing": true,
+    "batch_size": 10,
+    "max_batch_wait_seconds": 5
+  },
+  "logging": {
+    "log_level": "WARNING",
+    "debug_mode": false,
+    "log_file": "rag_system.log",
+    "error_log_file": "rag_errors.log",
+    "performance_log_file": "rag_performance.log",
+    "max_log_size_mb": 10,
+    "backup_count": 5,
+    "log_performance_metrics": true,
+    "log_query_details": false,
+    "log_context_retrieval": false
+  },
+  "prompts": {
+    "basic_sql_prompt": "You are a SQL assistant. Generate a single Cosmos DB SQL query that ONLY uses the container {container_name}.\nContainer: {container_name} (JSON documents with these fields):\n{fields}\n\n{cosmos_notes}\n\nUser question: {question}\nSQL:",
+    "enhanced_sql_prompt": "You are a SQL assistant. Generate a single Cosmos DB SQL query that ONLY uses the container {container_name}.\n\n{enhanced_question}\n\nContainer: {container_name} (JSON documents with these fields):\n{fields}\n\n{cosmos_notes}\n\nRules:\n- Output ONLY the SQL query, nothing else.\n- Use Cosmos DB SQL syntax: SELECT * FROM c WHERE condition\n- Use c as the container alias\n- For limiting results, use: SELECT TOP 50 * FROM c WHERE condition\n- Never reference containers other than {container_name}.\n- For aggregations, use Cosmos DB functions like AVG(), COUNT(), etc.\n- TOP must come immediately after SELECT, not at the end.\n- For DISTINCT values, use: SELECT DISTINCT c.ACO FROM c\n- For COUNT DISTINCT, use: SELECT VALUE COUNT(1) FROM (SELECT DISTINCT c.ACO FROM c)\n- For ORDER BY with aggregations, use: ORDER BY SUM(c.AVG) DESC (not alias)\n- For GROUP BY with ORDER BY, use: ORDER BY SUM(c.AVG) DESC\n- Examples:\n  * SELECT TOP 50 c.Practice, c.QTR3 FROM c WHERE c.Year = \"2024\"\n  * SELECT DISTINCT c.ACO FROM c\n  * SELECT VALUE COUNT(1) FROM c WHERE c.Year = \"2024\"\n  * SELECT TOP 5 c.Practice, SUM(c.AVG) FROM c WHERE c.ACO = \"ADACO\" GROUP BY c.Practice ORDER BY SUM(c.AVG) DESC",
+    "context_enhancement_prompt": "User Question: {original_question}\n\nDatabase Context:\n{schema_context}\n\nAvailable Data:\n{data_context}\n\nSimilar Values Found:\n{similar_values}\n\nRelevant Columns:\n{suggested_columns}\n\nInstructions:\n- Use the context above to understand the database structure\n- Use the similar values when constructing WHERE clauses\n- Use the suggested columns in your SELECT and WHERE clauses\n- Generate accurate Cosmos DB SQL query",
+    "validation_prompt": "Analyze this question for a healthcare text-to-SQL system:\n\nQuestion: {question}\n\nCheck for:\n1. Clarity and specificity\n2. Appropriate healthcare terminology\n3. Potential data privacy concerns\n4. SQL injection patterns\n5. Ambiguous table/column references\n\nProvide feedback and suggestions for improvement.",
+    "table_suggestion_prompt": "Based on this question, suggest the most appropriate healthcare table:\n\nQuestion: {question}\n\nAvailable tables:\n- bsa_metrics: Business Services Agreement metrics\n- caretracker: Patient care management data\n- gains_losses: Financial performance data\n- superdoc_app: Application usage and performance data\n\nConsider keywords and context to suggest the best table."
+  },
+  "system": {
+    "enable_context_enhancement": true,
+    "enable_debug_mode": false,
+    "environment": "production"
+  }
+}
